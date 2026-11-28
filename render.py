@@ -4,8 +4,9 @@
 Layout follows the winning-formula guide: dense newspaper front page,
 three tiers (3 big cards, 10 small cards, 19 one-line briefs), and the
 four-piece set (map, UTC timeline, DATE CHECK box, credibility tags).
-All drawing is flat vector shapes with Pillow; fonts are bundled in
-fonts/ so re-renders are byte-stable.
+All drawing is flat vector shapes with Pillow; fonts are loaded from fonts/ when present, otherwise from the system
+DejaVu installation; the bundled copies are the system DejaVu files,
+so both paths render identically.
 """
 
 import math
@@ -176,14 +177,14 @@ def draw_big_card(drw, card, x, y, w, h):
     kicker = font(COND_B, 12)
     drw.text((x + 34, y + 10), card["kicker"], font=kicker, fill=INK)
     tag(drw, x + w - 78, y + 8, card["level"])
-    title_f = fit_font(drw, card["headline"], SERIF, 26, w - 20)
+    title_f = font(SERIF, 26)
     lines = wrap(drw, card["headline"], title_f, w - 20)
     ty = y + 32
     for line in lines[:2]:
         drw.text((x + 10, ty), line, font=title_f, fill=INK)
         ty += title_f.size + 2
-    SCENES[card["scene"]](drw, x + 10, y + 92, w - 20, 56)
-    by = y + 152
+    SCENES[card["scene"]](drw, x + 10, y + 92, w - 20, 48)
+    by = y + 144
     drw.rectangle([x, by, x + w, by + 24], fill=RED)
     stat_f = font(SANS, 15)
     stw = drw.textlength(card["stat"], font=stat_f)
@@ -191,7 +192,7 @@ def draw_big_card(drw, card, x, y, w, h):
              fill=(255, 255, 255))
     body_f = font(COND, 14)
     blines = wrap(drw, card["text"], body_f, w - 20)
-    by2 = y + 180
+    by2 = y + 172
     for line in blines[:2]:
         drw.text((x + 10, by2), line, font=body_f, fill=INK)
         by2 += 16
@@ -202,7 +203,7 @@ def draw_big_card(drw, card, x, y, w, h):
 def draw_small_card(drw, card, x, y, w, h):
     drw.rectangle([x, y, x + w, y + h], outline=INK, width=1, fill=(255, 255, 255))
     num_badge(drw, x + 6, y + 6, card["id"], r=9)
-    stat_f = font(SANS, 13)
+    stat_f = fit_font(drw, card["stat"], SANS, 13, w - 106)
     drw.text((x + 28, y + 8), card["stat"], font=stat_f, fill=RED)
     tag(drw, x + w - 74, y + 6, card["level"])
     title_f = font(SANS, 14)
@@ -260,8 +261,8 @@ def draw_map(drw, x, y, w, h, cards):
                   fill=(233, 226, 210))
     for poly in CONTINENTS:
         pts = [project(lon, lat, x, y, w, h) for lon, lat in poly]
-        drw.polygon(pts, fill=LIGHT, outline=(120, 115, 100))
-    fnt = font(SANS, 9)
+        drw.polygon(pts, fill=(200, 188, 165), outline=(120, 115, 100))
+    fnt = font(SANS, 8)
     pts = []
     for card in cards:
         px, py = project(card["lon"], card["lat"], x, y, w, h)
@@ -282,12 +283,12 @@ def draw_map(drw, x, y, w, h, cards):
     for px, py, num in pts:
         px = min(max(px, x + 11), x + w - 11)
         py = min(max(py, y + 11), y + h - 11)
-        r = 9
+        r = 8
         drw.ellipse([px - r, py - r, px + r, py + r], fill=RED,
                     outline=(255, 255, 255), width=1)
         label = str(num)
         tw = drw.textlength(label, font=fnt)
-        drw.text((px - tw / 2, py - 6), label, font=fnt,
+        drw.text((px - tw / 2, py - 5), label, font=fnt,
                  fill=(255, 255, 255))
 
 
@@ -312,7 +313,7 @@ def render(out_path):
     # Date headline, auto-fit.
     date_f = fit_font(drw, "Friday 27 November 2026", SERIF, 84, cw)
     drw.text((mx, y), "Friday 27 November 2026", font=date_f, fill=INK)
-    y += date_f.size + 8
+    y += date_f.size + 4
 
     # Red subheadline: the three big stories in a few words.
     sub = font(SANS, 19)
@@ -339,7 +340,7 @@ def render(out_path):
             cy += 14
         if i:
             drw.line([(cx, y + 4), (cx, y + 58)], fill=LIGHT, width=1)
-    y += 62
+    y += 58
     drw.line([(mx, y), (mx + cw, y)], fill=INK, width=1)
     y += 8
 
@@ -362,13 +363,10 @@ def render(out_path):
     leg_text = "  \u00b7  ".join(parts)
     lw = drw.textlength(leg_text, font=leg)
     drw.text((mx + (cw - lw) / 2, y), leg_text, font=leg, fill=INK)
-    y += 16
+    y += 12
 
     # UTC timeline.
-    tl = font(COND_B, 12)
-    drw.text((mx, y), "FRIDAY 27 NOVEMBER, UTC", font=tl, fill=INK)
-    y += 18
-    line_y = y + 8
+    line_y = y + 20
     drw.line([(mx, line_y), (mx + cw, line_y)], fill=INK, width=2)
     slots = len(stories.TIMELINE)
     for i, (t, head, sub2) in enumerate(stories.TIMELINE):
@@ -382,7 +380,7 @@ def render(out_path):
             lw2 = drw.textlength(ln, font=lf)
             drw.text((cx - lw2 / 2, line_y + 10 + j * 12), ln, font=lf,
                      fill=INK)
-    y = line_y + 28
+    y = line_y + 34
     drw.line([(mx, y), (mx + cw, y)], fill=INK, width=1)
     y += 8
 
@@ -397,7 +395,7 @@ def render(out_path):
     # Small cards, 5 x 2.
     gap2 = 8
     sw2 = (cw - 4 * gap2) // 5
-    sh2 = 98
+    sh2 = 108
     for i, card in enumerate(stories.SMALL):
         row, col = divmod(i, 5)
         draw_small_card(drw, card, mx + col * (sw2 + gap2),
@@ -412,8 +410,10 @@ def render(out_path):
              font=head_f, fill=INK)
     y += 16
     bottom_h = 130
-    draw_map(drw, mx, y, map_w, bottom_h,
+    draw_map(drw, mx, y, map_w, 118,
              stories.BIG + stories.SMALL)
+    cap_f = font(COND, 10)
+    drw.text((mx, y + 121), "13 front-page stories", font=cap_f, fill=GREY)
     bx0 = mx + map_w + 16
     bw2 = cw - map_w - 16
     col_w = bw2 // 2

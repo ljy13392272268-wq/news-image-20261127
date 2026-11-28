@@ -28,7 +28,7 @@ BIG = [
     dict(
         id=2, region="EU", level="CONFIRMED",
         kicker="BRITAIN \u00b7 CYBER",
-        headline="8.4M LOCKED OUT OF UK BENEFITS",
+        headline="8.4M HIT BY DWP CYBER SHUTDOWN",
         text="DWP pulls online services after a cyber incident; 8.4m hit. "
              "Payments continue.",
         stat="8.4m CLAIMANTS AFFECTED",
@@ -38,10 +38,10 @@ BIG = [
     dict(
         id=3, region="AF", level="CONFIRMED",
         kicker="KENYA \u00b7 LAW",
-        headline="123 DEATHS, 200 YEARS",
+        headline="123 DEATHS: CONVICTED",
         text="Mackenzie convicted over 123 deaths at Shakahola; already "
              "serving 200 years.",
-        stat="123 DEATHS \u00b7 200-YEAR TERM",
+        stat="ALREADY SERVING 200 YEARS",
         source="Reuters \u00b7 AP \u00b7 Al Jazeera",
         scene="scales", utc="15:36", lon=39.5, lat=-3.0,
     ),
@@ -51,31 +51,31 @@ BIG = [
 SMALL = [
     dict(
         id=4, region="ME", level="OFFICIAL",
-        stat="$100bn", headline="IRAQ: $100bn LOST TO SMUGGLING",
+        stat="2008-25", headline="IRAQ: $100bn LOST TO SMUGGLING",
         text="Trump backs PM\u2019s drive for state control",
         source="Reuters", lon=44.4, lat=33.3,
     ),
     dict(
         id=5, region="NA", level="CONFIRMED",
-        stat="BILL 21", headline="CANADA UPHOLDS BILL 21",
+        stat="QUEBEC", headline="CANADA UPHOLDS BILL 21",
         text="Court keeps Quebec law, except for legislators",
         source="AP \u00b7 SCC \u00b7 CBC", lon=-75.7, lat=45.4,
     ),
     dict(
         id=6, region="EU", level="CONFIRMED",
-        stat="14 DEAD", headline="14 DIE OFF EL HIERRO",
+        stat="10 DAYS", headline="14 DIE OFF EL HIERRO",
         text="Boat 10 days from Gambia; 14 dead",
         source="Reuters \u00b7 Xinhua", lon=-18.0, lat=27.7,
     ),
     dict(
         id=7, region="AF", level="CONFIRMED",
-        stat="14,000", headline="14,000 FLEE BLUE NILE",
+        stat="MAQANZA", headline="14,000 FLEE BLUE NILE",
         text="Army retakes Maqanza; 14,000 flee south",
         source="Anadolu \u00b7 SUNA", lon=33.9, lat=11.0,
     ),
     dict(
         id=8, region="ME", level="CONFIRMED",
-        stat="7 KILLED", headline="7 KILLED ACROSS GAZA",
+        stat="JABALIA", headline="7 KILLED ACROSS GAZA",
         text="Strikes hit Jabalia and Gaza City",
         source="Anadolu \u00b7 WAFA", lon=34.5, lat=31.5,
     ),
@@ -87,12 +87,12 @@ SMALL = [
     ),
     dict(
         id=10, region="NA", level="REPORTED",
-        stat="CLOUD ONE", headline="AIR FORCE CLOUD BREACHED",
+        stat="HACKED", headline="AIR FORCE CLOUD BREACHED",
         text="Hackers reach Cloud One control plane",
         source="Reuters", lon=-77.0, lat=38.9,
     ),
     dict(
-        id=11, region="LA", level="REPORTED",
+        id=11, region="LA", level="CONFIRMED",
         stat="CASA CIVIL", headline="LULA PICKS CAMILO SANTANA",
         text="Senator to run Casa Civil from January",
         source="Folha \u00b7 Band", lon=-47.9, lat=-15.8,
@@ -105,8 +105,8 @@ SMALL = [
         lon=174.8, lat=-41.3,
     ),
     dict(
-        id=13, region="AF", level="CONFIRMED",
-        stat="13 KILLED", headline="13 SOLDIERS KILLED IN NIGER",
+        id=13, region="AF", level="REPORTED",
+        stat="20 WOUNDED", headline="13 SOLDIERS KILLED IN NIGER",
         text="Militants hit National Guard post in south-west",
         source="Reuters", utc="11:49", lon=2.1, lat=13.5,
     ),
@@ -181,10 +181,10 @@ KPI = [
 TIMELINE = [
     ("00:15", "Rocket Lab", "launch, NZ"),
     ("05:04", "NZ count out", "65 of 130"),
-    ("10:02", "ECB survey", "3.5% expected"),
     ("11:49", "Niger toll", "13 soldiers"),
     ("12:56", "US disables", "tanker, Gulf"),
     ("13:55", "DWP cyber", "statement, UK"),
+    ("15:36", "Mackenzie", "convicted"),
     ("17:38", "Houthis claim", "104 strikes"),
     ("19:22", "Puig buys", "Artessence"),
 ]

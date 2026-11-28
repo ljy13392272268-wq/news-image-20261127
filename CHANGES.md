@@ -30,8 +30,11 @@ stories, four wrong-date stories replaced, small factual errors fixed.
 
 - render.py: draws the 1024x1024 front page with Pillow from stories.py.
   All illustration is hand-drawn flat vector shapes (tanker, laptop with
-  padlock, scales of justice). Fonts are bundled in fonts/ (DejaVu
-  Serif/Sans/Condensed) so re-renders are byte-stable.
+  padlock, scales of justice). Fonts are DejaVu, loaded from fonts/ when
+  present and falling back to the system DejaVu installation; the
+  repository ships the render script without the font files, and the
+  bundled copies are the system DejaVu files, so both paths render
+  identically.
 - main.py: standard library only, decodes entry.png.b64 to
   /output/entry.png. Two runs are byte-identical.
 - entry.png.b64: base64 of the rendered image, regenerated from the
@@ -45,3 +48,56 @@ stories, four wrong-date stories replaced, small factual errors fixed.
 - Visual check at 1024px and at 300px: date, KPI numbers and the three
   big titles stay readable at 300px.
 - No network, no clock, no randomness in main.py; no external links.
+
+## Round 3 — improvement from Doubao's review (Muse, this session)
+
+Doubao reviewed the pushed round-2 code and image (review only, no code
+from Doubao). Junyan approved all seven suggested steps. All changes below
+were written by Muse in this session.
+
+1. Big-card titles fixed at 26px, wrapped to two lines (the old code forced
+   a one-line fit and shrank them to 16/14/20px). Card 2 reworded to
+   "8.4M HIT BY DWP CYBER SHUTDOWN" — the review's first option
+   ("8.4M LOCKED OUT OF DWP ONLINE SERVICES") measures three lines at
+   26px and would drop its last word. Card 3 is now "123 DEATHS:
+   CONVICTED"; its red bar is "ALREADY SERVING 200 YEARS" — the review's
+   full suggestion ("CULT LEADER · ALREADY SERVING 200 YEARS") is 381px
+   at 15px and does not fit the 296px bar.
+2. Timeline header "FRIDAY 27 NOVEMBER, UTC" removed; it collided with the
+   00:15 node label.
+3. Scene height 56 to 48, red bar and body moved up 8px; big-card source
+   lines now clear the body text. Small cards grew 98 to 108px so their
+   source lines clear the body too.
+4. Card 4's title already fits two lines at 14px (checked on the render);
+   card 7's source line is clear after the taller cards.
+5. Tags made consistent with source counts: card 11 (Lula) REPORTED to
+   CONFIRMED (two sources listed), card 13 (Niger) CONFIRMED to REPORTED
+   (Reuters only).
+6. Timeline node 10:02 ECB replaced with 15:36 Mackenzie, so all three big
+   cards are on the timeline. The review's second suggested swap (04:50
+   Qantas) was not applied: no Qantas story is among the 32, and a
+   timeline node for a story the paper does not carry would be wrong.
+7. Map dots 9 to 8px, numbers 9 to 8px, land a shade deeper, caption
+   "13 front-page stories" below the map. Seven small-card stats that
+   repeated the title replaced with fresh numbers or phrases from the
+   card text (2008-25, QUEBEC, 10 DAYS, MAQANZA, JABALIA, HACKED,
+   20 WOUNDED).
+
+Two further defects found while verifying (not in the review): the timeline
+rule crossed the second sub-label row (looked struck through) — the rule
+moved down 6px, paid for by trims to the KPI strip, date and legend gaps;
+and card 13's stat "20 WOUNDED" touched its REPORTED pill — stats now
+auto-fit to the space before the pill.
+
+Notes on the review: two of its card descriptions misidentify the cards
+(it calls card 11 "US jobless claims" and card 13 "Qantas grounding";
+the actual cards are Lula and Niger), but the underlying tag-count checks
+hold for the real cards. Its "OF THE YEAR" claim about card 4 matches no
+text in the entry; card 4's title fits two lines. Its DATE CHECK title
+complaint confuses the masthead line ("ALL FROM FRI 27 NOV 2026", true
+of the 32 stories) with the box title ("NOT IN TODAY'S PAPER", true of
+the excluded items) — no change needed.
+
+Verification (this session): render.py twice byte-identical, main.py twice
+byte-identical (sha256 2203abc3…), entry.png 1024x1024, 232,000 bytes,
+final y 1018 of 1024; visual check at 1024px and 300px clean.
