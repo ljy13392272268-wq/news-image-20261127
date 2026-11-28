@@ -446,7 +446,7 @@ def render(out_path):
         c3 = 0 if i < 5 else 1
         r3 = i if i < 5 else i - 5
         dx = mx + 10 + c3 * (cw // 2)
-        dy = y + 22 + r3 * 12
+        dy = y + 20 + r3 * 12
         drw.text((dx, dy), d, font=dc_fb, fill=(255, 220, 210))
         drw.text((dx + 52, dy), txt, font=dc_f, fill=(255, 255, 255))
     y += dc_h + 8

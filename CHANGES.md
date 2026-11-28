@@ -224,3 +224,28 @@ byte-identical (sha256 58657018…), entry.png 1024x1024, 235,463 bytes,
 final y 1015 of 1024; visual check at 1024px and 300px clean; tight lines
 re-checked (card 2 title still two lines; KPI captions max 146.4/151;
 briefs max 312.5/314; small-card stats 8 at 13px, 2 at 12px).
+
+## Round 7 (review round 7, this session)
+
+All 3 items from the seventh Doubao review, applied by Muse in this
+session. The review's verdict on round 6 was: submittable as-is, no P0,
+all 9 items verified landed. Muse independently verified the two factual
+claims before reporting them (Duran Duran's official statement: Andy
+Taylor died Monday 23 November, announced Wednesday 25; Puig's own
+press release and Reuters: $1.9bn is Artessence's whole-company
+valuation, the 75% stake costs about EUR 1.2bn in cash).
+
+- P1: DATE CHECK first row "WED 25" to "MON 23" (Andy Taylor died
+  23 November, not 25; the box lists event dates, and the other rows
+  already follow that rule). Width unchanged (43.8 vs 43.1px).
+- P2: DATE CHECK rows start 2px higher (y+22 to y+20); the last row's
+  descenders now clear the box bottom by about 5px.
+- P2: the Puig brief now reads "Puig buys 75% of Artessence in $1.9bn
+  deal" (296.9/314, one line) instead of "for $1.9bn", which overstated
+  the price paid for the stake.
+
+Verification (this session): render.py twice byte-identical, main.py twice
+byte-identical (sha256 8b8a97b2…), entry.png 1024x1024, 235,514 bytes,
+final y 1015 of 1024; visual check at 1024px and 300px clean; DATE CHECK
+box and Puig brief inspected in crops (MON 23 correct, last row clear
+of the box bottom, Puig brief one line).

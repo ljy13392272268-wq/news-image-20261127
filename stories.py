@@ -151,7 +151,7 @@ BRIEFS = [
     dict(region="RU", level="REPORTED",
          text="Russian flotilla turns back after warship sunk", src="Reuters"),
     dict(region="EU", level="REPORTED",
-         text="Puig buys 75% of Artessence for $1.9bn", src="Reuters"),
+         text="Puig buys 75% of Artessence in $1.9bn deal", src="Reuters"),
 ]
 
 # Region colour bars. Shares are computed from the lists above at render
@@ -192,7 +192,7 @@ TIMELINE = [
 # Excluded items: dated, so the reader sees nothing from another day
 # slipped in. Two of these are the round-1 stories removed for wrong dates.
 DATE_CHECK = [
-    ("WED 25", "Andy Taylor, Duran Duran guitarist, dies at 65"),
+    ("MON 23", "Andy Taylor, Duran Duran guitarist, dies at 65"),
     ("WED 25", "Sudan rejects Ethiopia as talks venue"),
     ("THU 26", "Thanksgiving storm: 800,000+ without power"),
     ("THU 26", "Kuwait drone attack kills 2 Italian technicians"),
