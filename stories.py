@@ -21,7 +21,7 @@ BIG = [
         headline="HORMUZ SHUT, OIL AT $95.44",
         text="US disables the Pacific Archer; Iran keeps the strait shut. "
              "Brent $95.44.",
-        stat="1 SHIP DISABLED \u00b7 $95.44 BRENT",
+        stat="15TH SINCE APRIL \u00b7 $95.44 BRENT",
         source="Reuters \u00b7 CENTCOM \u00b7 AP",
         scene="tanker", utc="12:56", lon=56.3, lat=26.5,
     ),
@@ -52,7 +52,7 @@ SMALL = [
     dict(
         id=4, region="ME", level="OFFICIAL",
         stat="2008-25", headline="IRAQ: $100bn LOST TO SMUGGLING",
-        text="Trump backs PM\u2019s drive for state control",
+        text="Baghdad estimates $100bn lost in Kurdistan; Trump backs PM",
         source="Reuters", lon=44.4, lat=33.3,
     ),
     dict(
@@ -76,7 +76,7 @@ SMALL = [
     dict(
         id=8, region="ME", level="CONFIRMED",
         stat="JABALIA", headline="7 KILLED ACROSS GAZA",
-        text="Strikes hit Jabalia and Gaza City",
+        text="Strikes hit north Gaza, Gaza City and Rafah",
         source="Anadolu \u00b7 WAFA", lon=34.5, lat=31.5,
     ),
     dict(
@@ -106,7 +106,7 @@ SMALL = [
     ),
     dict(
         id=13, region="AF", level="REPORTED",
-        stat="20 WOUNDED", headline="13 SOLDIERS KILLED IN NIGER",
+        stat="20 INJURED", headline="13 SOLDIERS KILLED IN NIGER",
         text="Militants hit National Guard post in south-west",
         source="Reuters", utc="11:49", lon=2.1, lat=13.5,
     ),
@@ -119,7 +119,7 @@ BRIEFS = [
     dict(region="RU", level="OFFICIAL",
          text="Putin commissions Perm sub", src="Kremlin"),
     dict(region="RU", level="REPORTED",
-         text="Zelensky: Kyiv not consulted on Libya strike", src="AFP"),
+         text="Zelensky admits Libya raid uncoordinated", src="AFP"),
     dict(region="EU", level="REPORTED",
          text="Italy: Kyiv gave no Libya notice", src="ANSA"),
     dict(region="EU", level="REPORTED",
@@ -133,11 +133,11 @@ BRIEFS = [
     dict(region="EU", level="OFFICIAL",
          text="EU ombudswoman presses AI standards", src="EU"),
     dict(region="EU", level="CONFIRMED",
-         text="Norse Atlantic files for bankruptcy", src="AP \u00b7 Reuters"),
+         text="Norse Atlantic\u2019s Norway unit bankrupt", src="AP \u00b7 Reuters"),
     dict(region="EU", level="OFFICIAL",
          text="UEFA probes Besiktas, Marseille violence", src="UEFA"),
     dict(region="ME", level="CLAIM",
-         text="Houthis report 104 strikes in 24 hours", src="Houthis"),
+         text="Yemen: 104 Saudi strikes in 24 hours", src="Houthis"),
     dict(region="LA", level="REPORTED",
          text="Ecuador enters silence before vote", src="Prensa Latina"),
     dict(region="AS", level="REPORTED",
@@ -185,7 +185,7 @@ TIMELINE = [
     ("12:56", "US disables", "tanker, Gulf"),
     ("13:55", "DWP cyber", "statement, UK"),
     ("15:36", "Mackenzie", "convicted"),
-    ("17:38", "Houthis claim", "104 strikes"),
+    ("17:38", "Houthis claim", "104 Saudi strikes"),
     ("19:22", "Puig buys", "Artessence"),
 ]
 

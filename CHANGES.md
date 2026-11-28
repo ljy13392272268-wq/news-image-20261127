@@ -130,3 +130,49 @@ dot, the left-aligned date. Card 2's second line still measures 295.2 of
 Verification (this session): render.py twice byte-identical, main.py twice
 byte-identical (sha256 3bf691c8…), entry.png 1024x1024, 232,176 bytes,
 final y 1018 of 1024; visual check at 1024px and 300px clean.
+
+## Round 5 — improvement from Doubao's third review (Muse, this session)
+
+Doubao re-reviewed the pushed round-4 commit (b8b09b9) and said the entry
+was not submittable as-is: 2 P0 + 3 P1 + 5 P2. Junyan approved all ten.
+All changes below were written by Muse in this session.
+
+- P0: the round-4 KPI caption move (+32 to +30) had only moved the
+  problem up — captions touched the numbers above (0px) and the rule
+  below (0px). Fixed properly: captions back to +32, strip 58 to 62,
+  gap after the strip 8 to 4, separators drawn to 62. Net height 0 for
+  this item. Pixel-checked after rendering: numbers end at 168,
+  captions start at 171 (2px gap); captions end at 195, rule at 198
+  (2px gap).
+- P0: the Zelensky brief had the direction backwards ("Kyiv not
+  consulted") and contradicted the Italy brief next to it. Now
+  "Zelensky admits Libya raid uncoordinated" — verified against
+  Reuters (Kyiv did not coordinate with European partners).
+- P1: Norse Atlantic brief now says "Norway unit bankrupt" (only the
+  Norwegian operating subsidiary filed; the parent did not).
+- P1: Gaza card 8 body now names all three places the 7 deaths came
+  from: "Strikes hit north Gaza, Gaza City and Rafah" (two lines).
+- P1: big card 1 stat bar. The review's wording "15TH SHIP SINCE
+  APRIL · $95.44 BRENT" measures 334px at the bar's 15px font — 18px
+  wider than the 316px bar, so it would have spilled past the card.
+  Used "15TH SINCE APRIL · $95.44 BRENT" instead (289px, same facts,
+  fits).
+- P2: bottom margin — the gap above the map went 16 to 10, so the
+  whole bottom moved up 6px (final y 1018 to 1012, footer leaves a
+  comfortable margin).
+- P2: the New Zealand map dot is clamped 5px further in (x+w-16),
+  no longer touching the right border.
+- P2: the Houthis brief and the 17:38 timeline node now say the
+  strikes were Saudi ones ("Yemen: 104 Saudi strikes in 24 hours").
+- P2: Iraq card 4 body now reads "Baghdad estimates $100bn lost in
+  Kurdistan; Trump backs PM" (an estimate about Kurdish oil, not a
+  national total).
+- P2: the red subheadline now says "8.4M LOCKED OUT OF DWP ONLINE"
+  instead of "8.4M LOCKED OUT", so it cannot read as benefits cut.
+- Bonus (review's 300px note): card 13 stat "20 WOUNDED" rendered at
+  10px (its width only fits that size); "20 INJURED" renders at 12px.
+
+Verification (this session): render.py twice byte-identical, main.py twice
+byte-identical (sha256 c65bf94c…), entry.png 1024x1024, 234,814 bytes,
+final y 1012 of 1024; visual check at 1024px and 300px clean; card 2
+second line re-checked still two lines at 295.2/296.

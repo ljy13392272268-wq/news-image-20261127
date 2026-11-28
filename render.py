@@ -281,7 +281,7 @@ def draw_map(drw, x, y, w, h, cards):
                     pts[j][0] += ux * push
                     pts[j][1] += uy * push
     for px, py, num in pts:
-        px = min(max(px, x + 11), x + w - 11)
+        px = min(max(px, x + 11), x + w - 16)
         py = min(max(py, y + 11), y + h - 11)
         r = 8
         drw.ellipse([px - r, py - r, px + r, py + r], fill=RED,
@@ -317,7 +317,7 @@ def render(out_path):
 
     # Red subheadline: the three big stories in a few words.
     sub = font(SANS, 19)
-    sub_text = "HORMUZ SHUT  \u00b7  8.4M LOCKED OUT  \u00b7  123 DEATHS"
+    sub_text = "HORMUZ SHUT  \u00b7  8.4M LOCKED OUT OF DWP ONLINE  \u00b7  123 DEATHS"
     sw = drw.textlength(sub_text, font=sub)
     drw.text((mx + (cw - sw) / 2, y), sub_text, font=sub, fill=RED)
     y += 20
@@ -333,16 +333,16 @@ def render(out_path):
         nw = drw.textlength(num, font=kpi_n)
         drw.text((cx + (cell - nw) / 2, y), num, font=kpi_n, fill=RED)
         clines = wrap(drw, cap, kpi_c, cell - 10)
-        cy = y + 30
+        cy = y + 32
         for line in clines[:2]:
             lw = drw.textlength(line, font=kpi_c)
             drw.text((cx + (cell - lw) / 2, cy), line, font=kpi_c, fill=INK)
             cy += 14
         if i:
-            drw.line([(cx, y + 4), (cx, y + 58)], fill=LIGHT, width=1)
-    y += 58
+            drw.line([(cx, y + 4), (cx, y + 62)], fill=LIGHT, width=1)
+    y += 62
     drw.line([(mx, y), (mx + cw, y)], fill=INK, width=1)
-    y += 8
+    y += 4
 
     # Region colour bar.
     counts = {}
@@ -408,7 +408,7 @@ def render(out_path):
     drw.text((mx, y), "WHERE IT HAPPENED", font=head_f, fill=INK)
     drw.text((mx + map_w + 16, y), "ALSO ON FRIDAY 27 NOVEMBER",
              font=head_f, fill=INK)
-    y += 16
+    y += 10
     bottom_h = 130
     draw_map(drw, mx, y, map_w, 118,
              stories.BIG + stories.SMALL)
