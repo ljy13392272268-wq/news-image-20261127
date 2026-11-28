@@ -169,7 +169,7 @@ REGIONS = [
 
 # Six big numbers across the top of the page.
 KPI = [
-    ("$95.44", "Brent settle; first weekly gain in November"),
+    ("$95.44", "Brent settles; first weekly gain in November"),
     ("8.4m", "UK claimants locked out of DWP online services"),
     ("123", "cult deaths Mackenzie is convicted over"),
     ("$100bn", "Iraq\u2019s oil-smuggling losses, 2008-25"),

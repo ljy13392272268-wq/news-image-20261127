@@ -101,3 +101,32 @@ the excluded items) — no change needed.
 Verification (this session): render.py twice byte-identical, main.py twice
 byte-identical (sha256 2203abc3…), entry.png 1024x1024, 232,000 bytes,
 final y 1018 of 1024; visual check at 1024px and 300px clean.
+
+## Round 4 — improvement from Doubao's second review (Muse, this session)
+
+Doubao re-reviewed the pushed round-3 commit (23e2717) and confirmed all
+seven earlier steps landed, with no wrong dates. Junyan approved the P0
+and P1 items. All changes below were written by Muse in this session.
+
+- P0: date/subheadline had 0px between them — the date now gets 4px more
+  room below it and the subheadline gives back 4px below its rule, so the
+  total height is unchanged (final y still 1018).
+- P0: KPI caption "Brent settle;" fixed to "Brent settles; first weekly
+  gain in November" (two lines; the review's noun-phrase alternative was
+  also two lines, the minimal fix keeps the sentence).
+- P1: footer sources now read "Sources: Reuters · AP · BBC · Al Jazeera ·
+  AFP · Xinhua · UN + 22 more, named on each item — All times UTC". The
+  old line listed 7 real names plus Guardian, which the paper never uses,
+  while the page draws on 29 distinct sources (7 named + 22 more = 29).
+- P1: KPI captions moved up 2px (offset +32 to +30) so the second line
+  clears the rule below — a regression from squeezing the KPI strip from
+  62 to 58 in round 3.
+
+Not changed, per the review's own judgment: briefs line height, the other
+small language nits, card 3's title, bottom margin, the New Zealand map
+dot, the left-aligned date. Card 2's second line still measures 295.2 of
+296px — re-check it stays two lines after every re-render.
+
+Verification (this session): render.py twice byte-identical, main.py twice
+byte-identical (sha256 3bf691c8…), entry.png 1024x1024, 232,176 bytes,
+final y 1018 of 1024; visual check at 1024px and 300px clean.

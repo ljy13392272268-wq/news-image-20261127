@@ -313,7 +313,7 @@ def render(out_path):
     # Date headline, auto-fit.
     date_f = fit_font(drw, "Friday 27 November 2026", SERIF, 84, cw)
     drw.text((mx, y), "Friday 27 November 2026", font=date_f, fill=INK)
-    y += date_f.size + 4
+    y += date_f.size + 8
 
     # Red subheadline: the three big stories in a few words.
     sub = font(SANS, 19)
@@ -322,7 +322,7 @@ def render(out_path):
     drw.text((mx + (cw - sw) / 2, y), sub_text, font=sub, fill=RED)
     y += 20
     drw.line([(mx, y), (mx + cw, y)], fill=INK, width=1)
-    y += 8
+    y += 4
 
     # KPI strip.
     kpi_n = font(SERIF, 30)
@@ -333,7 +333,7 @@ def render(out_path):
         nw = drw.textlength(num, font=kpi_n)
         drw.text((cx + (cell - nw) / 2, y), num, font=kpi_n, fill=RED)
         clines = wrap(drw, cap, kpi_c, cell - 10)
-        cy = y + 32
+        cy = y + 30
         for line in clines[:2]:
             lw = drw.textlength(line, font=kpi_c)
             drw.text((cx + (cell - lw) / 2, cy), line, font=kpi_c, fill=INK)
@@ -457,8 +457,8 @@ def render(out_path):
               "   \u00b7   REPORTED single outlet   \u00b7   CLAIM one side\u2019s account")
     drw.text((mx, y), legend, font=ft, fill=INK)
     y += 12
-    srcs = ("Sources: Reuters \u00b7 AP \u00b7 BBC \u00b7 Al Jazeera \u00b7 AFP \u00b7 "
-            "Guardian \u00b7 Xinhua \u00b7 UN \u00b7 governments  \u2014  All times UTC")
+    srcs = ("Sources: Reuters \u00b7 AP \u00b7 BBC \u00b7 Al Jazeera \u00b7 AFP \u00b7 Xinhua \u00b7 "
+            "UN + 22 more, named on each item  \u2014  All times UTC")
     drw.text((mx, y), srcs, font=ft, fill=GREY)
     y += 10
 
