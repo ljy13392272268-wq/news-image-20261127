@@ -87,7 +87,7 @@ def fit_font(draw, text, name, start, width):
         fnt = font(name, size)
         if draw.textlength(text, font=fnt) <= width:
             return fnt
-        size -= 2
+        size -= 1
     return font(name, 10)
 
 
@@ -120,7 +120,7 @@ def num_badge(drw, x, y, num, r=10):
 def scene_tanker(drw, x, y, w, h):
     sea_y = y + int(h * 0.62)
     drw.rectangle([x, sea_y, x + w, y + h], fill=(70, 110, 140))
-    drw.rectangle([x, y + int(h * 0.30), x + w, sea_y], fill=(247, 242, 231))
+    drw.rectangle([x, y + int(h * 0.30), x + w, sea_y], fill=(255, 255, 255))
     hull = [(x + 4, y + int(h * 0.42)), (x + w - 4, y + int(h * 0.42)),
             (x + w - 18, sea_y + 8), (x + 18, sea_y + 8)]
     drw.polygon(hull, fill=INK)
@@ -319,10 +319,10 @@ def render(out_path):
     sub = font(SANS, 19)
     sub_text = "HORMUZ SHUT  \u00b7  8.4M LOCKED OUT OF DWP ONLINE  \u00b7  123 DEATHS"
     sw = drw.textlength(sub_text, font=sub)
-    drw.text((mx + (cw - sw) / 2, y), sub_text, font=sub, fill=RED)
-    y += 20
+    drw.text((mx + (cw - sw) / 2, y + 2), sub_text, font=sub, fill=RED)
+    y += 22
     drw.line([(mx, y), (mx + cw, y)], fill=INK, width=1)
-    y += 4
+    y += 2
 
     # KPI strip.
     kpi_n = font(SERIF, 30)
@@ -408,7 +408,7 @@ def render(out_path):
     drw.text((mx, y), "WHERE IT HAPPENED", font=head_f, fill=INK)
     drw.text((mx + map_w + 16, y), "ALSO ON FRIDAY 27 NOVEMBER",
              font=head_f, fill=INK)
-    y += 10
+    y += 15
     bottom_h = 130
     draw_map(drw, mx, y, map_w, 118,
              stories.BIG + stories.SMALL)
@@ -432,7 +432,7 @@ def render(out_path):
         text = "%s \u2014 %s" % (b["text"], b["src"])
         lines = wrap(drw, text, bf, col_w - 12)
         drw.text((bx + 9, by), lines[0] if lines else "", font=bf, fill=INK)
-    y += bottom_h + 8
+    y += bottom_h + 6
 
     # DATE CHECK box.
     dc_h = 84
@@ -446,7 +446,7 @@ def render(out_path):
         c3 = 0 if i < 5 else 1
         r3 = i if i < 5 else i - 5
         dx = mx + 10 + c3 * (cw // 2)
-        dy = y + 24 + r3 * 12
+        dy = y + 22 + r3 * 12
         drw.text((dx, dy), d, font=dc_fb, fill=(255, 220, 210))
         drw.text((dx + 52, dy), txt, font=dc_f, fill=(255, 255, 255))
     y += dc_h + 8

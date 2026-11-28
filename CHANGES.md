@@ -176,3 +176,51 @@ Verification (this session): render.py twice byte-identical, main.py twice
 byte-identical (sha256 c65bf94c…), entry.png 1024x1024, 234,814 bytes,
 final y 1012 of 1024; visual check at 1024px and 300px clean; card 2
 second line re-checked still two lines at 295.2/296.
+
+## Round 6 (review round 6, this session)
+
+All 9 items from the sixth Doubao review, applied by Muse in this
+session. The review's verdict on round 5 was: not submittable as-is,
+one P0 — the bottom section titles were clipped (a regression from
+round 5's map-gap change). Muse verified the P0 on the round-5 image
+before fixing it (title ink to 762, map border at 765 in the old
+render was fine in the scan but the glyph bottoms were visibly sliced
+in the crop; the briefs' first line touched the right title).
+
+- P0: the gap after the two bottom section titles went 10 to 15, so
+  the map and the briefs both move down 5px; the gap above DATE CHECK
+  went 8 to 6 to compensate (final y 1012 to 1015, bottom margin 9px).
+  Measured on the new render: title ink ends 762, map border at 765
+  (2px), first brief ink from 767 (4px).
+- P1: DATE CHECK rows start 2px higher (y+24 to y+22); the last row
+  now ends 4px above the box bottom instead of touching it.
+- P1: the red subheadline is drawn 2px lower (y+2, then y+=22, then
+  y+=2 after the rule; net height 0). Date ink ends 114, subheadline
+  starts 118 (4px), the rule is at 134, KPI numbers still from 142.
+- P1: big card 1 stat bar now reads "15TH SHIP SINCE APRIL · $95.44"
+  (272.8px, 24px clear each side). BRENT was dropped because $95.44
+  already appears in the headline and in the KPI strip; the noun SHIP
+  explains what "15TH" counts.
+- P1: the UN brief now reads "UN chief condemns Thursday's Kuwait
+  drone attack — UN" (312.5/314, one line, verified on the render),
+  so it can no longer be read as an attack that happened today.
+- P2: fit_font now steps by 1 instead of 2. Card 13 "20 INJURED"
+  and card 11 "CASA CIVIL" now render at 12px (77.0 and 74.9 of 81);
+  the other 8 small-card stats stay at 13px. This corrects the round-5
+  note, which claimed "20 INJURED" rendered at 12px — it actually
+  rendered at 11px, because the step of 2 skipped 12 entirely. The
+  date headline size is unchanged (66px either way).
+- P2: KPI 3 caption now reads "Shakahola cult deaths; Mackenzie
+  convicted" (two lines, 123.3 and 112.4 of 151).
+- P2: the tanker scene's sky fill went from cream (247,242,231) to
+  white, matching the other two big-card scenes; 0 cream pixels left
+  in the scene.
+- P2: the SLAPP brief's tag went OFFICIAL to REPORTED (single BBC
+  source). Note: briefs draw no credibility pill, so this changes the
+  data only, not the image.
+
+Verification (this session): render.py twice byte-identical, main.py twice
+byte-identical (sha256 58657018…), entry.png 1024x1024, 235,463 bytes,
+final y 1015 of 1024; visual check at 1024px and 300px clean; tight lines
+re-checked (card 2 title still two lines; KPI captions max 146.4/151;
+briefs max 312.5/314; small-card stats 8 at 13px, 2 at 12px).

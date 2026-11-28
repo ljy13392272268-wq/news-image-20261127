@@ -21,7 +21,7 @@ BIG = [
         headline="HORMUZ SHUT, OIL AT $95.44",
         text="US disables the Pacific Archer; Iran keeps the strait shut. "
              "Brent $95.44.",
-        stat="15TH SINCE APRIL \u00b7 $95.44 BRENT",
+        stat="15TH SHIP SINCE APRIL \u00b7 $95.44",
         source="Reuters \u00b7 CENTCOM \u00b7 AP",
         scene="tanker", utc="12:56", lon=56.3, lat=26.5,
     ),
@@ -115,7 +115,7 @@ SMALL = [
 # One-line briefs, two columns at the foot of the page.
 BRIEFS = [
     dict(region="ME", level="OFFICIAL",
-         text="UN chief condemns Kuwait drone attack", src="UN"),
+         text="UN chief condemns Thursday\u2019s Kuwait drone attack", src="UN"),
     dict(region="RU", level="OFFICIAL",
          text="Putin commissions Perm sub", src="Kremlin"),
     dict(region="RU", level="REPORTED",
@@ -144,7 +144,7 @@ BRIEFS = [
          text="Vietnam launches APEC 2027 host year", src="VNA"),
     dict(region="OC", level="OFFICIAL",
          text="Rocket Lab orbits StriX-13 from Mahia", src="Rocket Lab"),
-    dict(region="EU", level="OFFICIAL",
+    dict(region="EU", level="REPORTED",
          text="UK moves to curb SLAPP suits", src="BBC"),
     dict(region="ME", level="CLAIM",
          text="Iran says navy retook two tankers from US", src="IRNA"),
@@ -171,7 +171,7 @@ REGIONS = [
 KPI = [
     ("$95.44", "Brent settles; first weekly gain in November"),
     ("8.4m", "UK claimants locked out of DWP online services"),
-    ("123", "cult deaths Mackenzie is convicted over"),
+    ("123", "Shakahola cult deaths; Mackenzie convicted"),
     ("$100bn", "Iraq\u2019s oil-smuggling losses, 2008-25"),
     ("14", "migrants dead off El Hierro"),
     ("7", "Palestinians killed in Friday\u2019s Gaza strikes"),
