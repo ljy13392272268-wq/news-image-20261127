@@ -259,3 +259,9 @@ documentation error in this file: the round-7 verification note labeled
 the md5 checksum as sha256. Fixed here (md5 8b8a97b2…; the real sha256
 is 837651c0…). No code or image change; entry.png is byte-identical to
 round 7.
+
+Round 8 (continued): the first submit was refused on repo_readme — the
+README had no make.fun badges or bounty link (the refusal does not count
+against the day's entries). README rewritten from the competition's
+readme_template (three live badges, bounty link, run command). No code
+or image change.
