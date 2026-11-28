@@ -245,7 +245,17 @@ valuation, the 75% stake costs about EUR 1.2bn in cash).
   the price paid for the stake.
 
 Verification (this session): render.py twice byte-identical, main.py twice
-byte-identical (sha256 8b8a97b2…), entry.png 1024x1024, 235,514 bytes,
+byte-identical (md5 8b8a97b2…), entry.png 1024x1024, 235,514 bytes,
 final y 1015 of 1024; visual check at 1024px and 300px clean; DATE CHECK
 box and Puig brief inspected in crops (MON 23 correct, last row clear
 of the box bottom, Puig brief one line).
+
+## Round 8 (review round 8, this session)
+
+Verdict on round 7: submittable as-is, no P0, no P1; all 3 round-7 items
+verified landed, 14 facts spot-checked and correct, no new issues; the
+reviewer advised not to touch the image. The only item was a
+documentation error in this file: the round-7 verification note labeled
+the md5 checksum as sha256. Fixed here (md5 8b8a97b2…; the real sha256
+is 837651c0…). No code or image change; entry.png is byte-identical to
+round 7.
